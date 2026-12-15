@@ -1,4 +1,4 @@
-package treinos.service.api.model;
+package task.service.api.model;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -14,7 +14,7 @@ import java.time.Instant;
 @AllArgsConstructor
 @EqualsAndHashCode(of = "id")
 @Builder
-public class Task {
+public class TaskModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

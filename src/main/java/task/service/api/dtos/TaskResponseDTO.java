@@ -1,8 +1,6 @@
-package treinos.service.api.dtos;
+package task.service.api.dtos;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import treinos.service.api.model.Task;
+import task.service.api.model.TaskModel;
 
 import java.time.Instant;
 
@@ -15,7 +13,7 @@ public record TaskResponseDTO(
     Instant createdAt
 
 ) {
-    public static TaskResponseDTO fromEntity(Task task){
+    public static TaskResponseDTO fromEntity(TaskModel task){
         return new TaskResponseDTO(task.getId(), task.getTitle(), task.getSubject(), task.getCompleted(), task.getCreatedAt());
     }
 }
