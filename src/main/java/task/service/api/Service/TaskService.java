@@ -1,5 +1,6 @@
-package Service;
+package task.service.api.Service;
 
+import org.springframework.stereotype.Service;
 import task.service.api.Repository.TaskRepository;
 import task.service.api.dtos.CreateTaskRequestDTO;
 import task.service.api.dtos.TaskResponseDTO;
@@ -11,17 +12,31 @@ import java.util.List;
 
 @Service
 public class TaskService {
+
     private final TaskRepository repository;
 
     public TaskService(TaskRepository repository) {
         this.repository = repository;
     }
 
-    public List<TaskResponseDTO> findTasks(Boolean completed) {
-        return repository.findByTaskCompleted(completed)
+    public List<TaskResponseDTO> findCompletedTasks(Boolean completed) {
+        return repository.findByCompleted(completed)
                 .stream()
                 .map(TaskResponseDTO::fromEntity)
                 .toList();
+    }
+
+    public List<TaskResponseDTO> findAllTasks(){
+        return repository.findAll()
+                .stream()
+                .map(TaskResponseDTO::fromEntity)
+                .toList();
+    }
+
+    public TaskResponseDTO findByIdTask(Long id){
+        TaskModel task = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+        return TaskResponseDTO.fromEntity(task);
     }
 
     public TaskResponseDTO createTask(CreateTaskRequestDTO createTaskDTO){
@@ -36,13 +51,13 @@ public class TaskService {
         return TaskResponseDTO.fromEntity(save);
     }
 
-    public TaskResponseDTO updateTask(Long id, UpdateTaskRequestDTO createTaskDto){
+    public TaskResponseDTO updateTask(Long id, UpdateTaskRequestDTO updateTaskDTO){
         TaskModel task = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Tarefa não encontrado"));
 
-        if (createTaskDto.title() != null) task.setTitle(createTaskDto.title());
-        if (createTaskDto.subject() != null) task.setSubject(createTaskDto.subject());
-        if (createTaskDto.completed() != null) task.setCompleted(createTaskDto.completed());
+        if (updateTaskDTO.title() != null) task.setTitle(updateTaskDTO.title());
+        if (updateTaskDTO.subject() != null) task.setSubject(updateTaskDTO.subject());
+        if (updateTaskDTO.completed() != null) task.setCompleted(updateTaskDTO.completed());
 
         TaskModel save = repository.save(task);
 
@@ -51,23 +66,10 @@ public class TaskService {
     }
 
     public void deleteTask(Long id){
-        TaskModel task = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Id de tarefa não encontrado"));
+        if (!repository.existsById(id))
+            throw new RuntimeException("Id de tarefa não encontrado");
         repository.deleteById(id);
 
-    }
-
-    public List<TaskResponseDTO> findAllTasks(){
-        return repository.findAll()
-                .stream()
-                .map(TaskResponseDTO::fromEntity)
-                .toList();
-    }
-
-    public TaskResponseDTO findByIdTask(Long id){
-        TaskModel task = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
-        return TaskResponseDTO.fromEntity(task);
     }
 
 }

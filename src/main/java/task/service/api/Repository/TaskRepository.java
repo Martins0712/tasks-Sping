@@ -8,7 +8,7 @@ import java.util.List;
 
 @Repository
 public interface TaskRepository extends JpaRepository<TaskModel, Long> {
-    List<TaskModel> findByTaskCompleted(boolean completed);
+    List<TaskModel> findByCompleted(boolean completed);
 }
 
 
