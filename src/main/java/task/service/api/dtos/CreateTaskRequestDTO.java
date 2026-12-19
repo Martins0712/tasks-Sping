@@ -10,5 +10,6 @@ public record CreateTaskRequestDTO(
 
         @Size(max = 500, message = "A descrição excede o tamanho {max} caracteres")
         String subject
+
 ) {
 }

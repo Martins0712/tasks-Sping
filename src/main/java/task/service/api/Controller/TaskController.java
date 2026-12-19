@@ -16,18 +16,14 @@ import java.util.List;
 @RequestMapping(value = "/tasks")
 public class TaskController {
 
-    @Autowired
     private TaskService taskService;
 
-    @GetMapping
-    public ResponseEntity<List<TaskResponseDTO>> listAllTasks(){
-
-        return ResponseEntity.ok(taskService.findAllTasks());
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
     }
 
     @GetMapping
-    public ResponseEntity<List<TaskResponseDTO>> listCompletedTasks(
-
+    public ResponseEntity<List<TaskResponseDTO>> listTasks(
             @RequestParam(required = false) Boolean completed){
 
             if (completed != null) {
@@ -36,18 +32,19 @@ public class TaskController {
         return ResponseEntity.ok(taskService.findAllTasks());
     }
 
-    @GetMapping
+    @GetMapping("/{id}")
     public ResponseEntity<TaskResponseDTO> listByIdTasks(@PathVariable Long id){
         return ResponseEntity.ok(taskService.findByIdTask(id));
     }
 
     @PostMapping
     public ResponseEntity<TaskResponseDTO> createTask(@RequestBody @Valid CreateTaskRequestDTO dto){
+
         TaskResponseDTO criated = taskService.createTask(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(criated);
     }
 
-    @PutMapping("{/id}")
+    @PutMapping("/{id}")
     public ResponseEntity<TaskResponseDTO> updateTask(
             @PathVariable Long id,
             @RequestBody @Valid UpdateTaskRequestDTO dto){
@@ -56,9 +53,9 @@ public class TaskController {
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("{id}")
-    public ResponseEntity<Void> deleteTask(@PathVariable Long id){
-        taskService.deleteTask(id);
-        return ResponseEntity.noContent().build();
+    @DeleteMapping("/{id}")
+    public ResponseEntity<List<TaskResponseDTO>> deleteTask(@PathVariable Long id){
+        List<TaskResponseDTO> remainingTasks = taskService.deleteTask(id);
+        return ResponseEntity.ok(remainingTasks);
     }
 }

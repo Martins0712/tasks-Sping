@@ -1,5 +1,6 @@
 package task.service.api.Service;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import task.service.api.Repository.TaskRepository;
 import task.service.api.dtos.CreateTaskRequestDTO;
@@ -26,6 +27,13 @@ public class TaskService {
                 .toList();
     }
 
+    public TaskResponseDTO findByIdTask(Long id){
+        TaskModel task = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+        return TaskResponseDTO.fromEntity(task);
+    }
+
+
     public List<TaskResponseDTO> findAllTasks(){
         return repository.findAll()
                 .stream()
@@ -33,11 +41,6 @@ public class TaskService {
                 .toList();
     }
 
-    public TaskResponseDTO findByIdTask(Long id){
-        TaskModel task = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
-        return TaskResponseDTO.fromEntity(task);
-    }
 
     public TaskResponseDTO createTask(CreateTaskRequestDTO createTaskDTO){
         TaskModel task = TaskModel.builder()
@@ -61,15 +64,14 @@ public class TaskService {
 
         TaskModel save = repository.save(task);
 
-        return TaskResponseDTO.fromEntity(save);
-
+       return TaskResponseDTO.fromEntity(save);
     }
 
-    public void deleteTask(Long id){
+    public List<TaskResponseDTO> deleteTask(Long id){
         if (!repository.existsById(id))
             throw new RuntimeException("Id de tarefa não encontrado");
         repository.deleteById(id);
-
+        return findAllTasks();
     }
 
 }
