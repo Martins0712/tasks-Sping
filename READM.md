@@ -1,8 +1,8 @@
-# 📋 Task Service API
+#  Task Service API
 
 API REST desenvolvida em Java com Spring Boot para gerenciamento de tarefas, permitindo criar, listar, filtrar por status, atualizar e remover registros.
 
-## 🚀 Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 * **Java 25+** & **Spring Boot**
 * **Spring Data JPA** (Persistência e Query Methods)
 * **Spring Validation** (Validação de dados com DTOs e Records)
@@ -23,7 +23,7 @@ API REST desenvolvida em Java com Spring Boot para gerenciamento de tarefas, per
 3. A API estará disponível em `http://localhost:8080`.
    *(Nota: Verifique o console na inicialização para obter a senha gerada pelo Spring Security com o usuário `user`).*
 
-## 📌 Endpoints da API
+##  Endpoints da API
 
 | Método | Rota | Descrição |
 | :--- | :--- | :--- |
